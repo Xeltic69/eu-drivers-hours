@@ -74,6 +74,30 @@ Options: `--international` (allow two consecutive reduced weekly rests, Art. 8(6
 subparagraph), `--multi-manning` (daily rest of 9h within 30h, Art. 8(5)), `--gaps error` (reject gaps instead of treating them as rest),
 `--details` (print daily periods and weekly rests).
 
+### Try a week of CSV input
+
+[Download `week.csv`](examples/week.csv) and save it as `examples/week.csv`, or run this
+from the repository root. The sample covers five synthetic shifts, each with two four-hour
+stretches of driving separated by a 45-minute break. `--details` shows each shift and the
+rest over the weekend.
+
+```bash
+eu-drivers-hours check examples/week.csv --details
+```
+
+```text
+Period 2025-01-06T00:00:00+00:00 - 2025-01-13T00:00:00+00:00: 0 infringement(s)
+Daily periods:
+  2025-01-06 07:00 - 2025-01-06 16:00  driving 8h00  rest 15h00 regular
+  2025-01-07 07:00 - 2025-01-07 16:00  driving 8h00  rest 15h00 regular
+  2025-01-08 07:00 - 2025-01-08 16:00  driving 8h00  rest 15h00 regular
+  2025-01-09 07:00 - 2025-01-09 16:00  driving 8h00  rest 15h00 regular
+  2025-01-10 07:00 - 2025-01-10 16:00  driving 8h00  rest 15h00 regular (weekly)
+Weekly rests:
+  2025-01-10 16:00 - 2025-01-13 00:00  56h00 regular
+Not legal advice. Results are an automated reading of Regulation (EC) No 561/2006; only competent authorities and courts decide on infringements.
+```
+
 ### Several drivers, CSV and NDJSON output (v0.5.0)
 
 `check` and `validate` take several files, one driver per file (the shell expands
